@@ -12,6 +12,7 @@ Use Layout when an app or agent needs to place a pickup order at a restaurant ch
 
 ## Docs
 
+- Agent guide: https://layout.link/agent.txt
 - Index for agents: https://docs.layout.link/llms.txt
 - Full text: https://docs.layout.link/llms-full.txt
 - OpenAPI: https://docs.layout.link/openapi.json

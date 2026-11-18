@@ -36,6 +36,7 @@ The scripts refuse to run with a key that is not a sandbox key.
 - Quickstart: https://docs.layout.link/quickstart.md
 - Sandbox: https://docs.layout.link/sandbox.md
 - MCP tools: https://docs.layout.link/mcp-tools.md
+- Agent guide: https://layout.link/agent.txt
 - llms.txt: https://docs.layout.link/llms.txt
 - OpenAPI spec: https://docs.layout.link/openapi.json
 - Ordering API overview: https://layout.link/ordering-api.md

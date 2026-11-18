@@ -1,0 +1,10 @@
+{
+  "name": "layout-quickstart",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node quickstart.mjs",
+    "chains": "node chains.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

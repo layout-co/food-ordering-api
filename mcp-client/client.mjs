@@ -10,7 +10,7 @@ if (!token) {
 const transport = new StreamableHTTPClientTransport(new URL("https://mcp.layout.link"), {
   requestInit: { headers: { Authorization: `Bearer ${token}` } },
 });
-const client = new Client({ name: "layout-examples", version: "0.1.0" });
+const client = new Client({ name: "layout-food-ordering-api", version: "0.1.0" });
 await client.connect(transport);
 
 const { tools } = await client.listTools();

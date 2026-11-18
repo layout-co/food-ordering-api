@@ -1,8 +1,8 @@
-# Layout Food Ordering API: examples
+# Layout Food Ordering API
 
-Examples for the [Layout](https://layout.link) food ordering API. Layout places real pickup orders at restaurant chains through a REST API and an MCP server. These examples use the sandbox, which builds carts from real or test menus but charges nobody and sends nothing to a restaurant.
+Get started with the [Layout](https://layout.link) food ordering API. Layout places real pickup orders at restaurant chains through a REST API and an MCP server. Everything here runs in the sandbox, which builds carts from real or test menus but charges nobody and sends nothing to a restaurant.
 
-## Examples
+## What is here
 
 | Folder | Shows |
 | --- | --- |

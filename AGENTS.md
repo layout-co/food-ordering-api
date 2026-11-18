@@ -34,7 +34,7 @@ Remove `__pycache__` afterwards.
 ## Rules
 
 - Never hardcode a key or token. Read `LAYOUT_SECRET_KEY` and `LAYOUT_PERSON_TOKEN` from the environment. Never commit `.env`.
-- Use sandbox credentials only (`sk_test_`, `lgb_` sandbox grants). Never use `sk_live_` in examples.
+- Use sandbox credentials only (`sk_test_`, `lgb_` sandbox grants). Never use `sk_live_` here.
 - Keep secret keys on the server.
 - Confirm a cart with its `totalMinor` unchanged, and only after the person approves.
 - `unconfirmed` is pending, not failed. Do not retry or rebuild it.

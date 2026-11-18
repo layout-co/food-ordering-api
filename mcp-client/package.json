@@ -1,0 +1,12 @@
+{
+  "name": "layout-mcp-client",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node client.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  }
+}

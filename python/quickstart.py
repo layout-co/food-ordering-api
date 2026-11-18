@@ -33,42 +33,51 @@ def call(path, method="GET", token=SECRET, body=None):
     return json.loads(raw) if raw else {}
 
 
+def wait_for_cart(cart_id, token):
+    while True:
+        cart = call(f"/carts/{cart_id}", token=token)["cart"]
+        if cart["status"] == "closed" and cart.get("replacedBy"):
+            cart_id = cart["replacedBy"]
+            continue
+        if cart["status"] != "building":
+            return cart
+        time.sleep(2.5)
+
+
 phone = "+1500555" + f"{random.randrange(10000):04d}"
 user = call("/users", "POST", body={"firstName": "Test", "lastName": "User", "phone": phone})
-call(f"/users/{user['id']}/verify", "POST", body={"code": "000000"})
 
-grant = call(f"/users/{user['id']}/grant", "POST")
+try:
+    call(f"/users/{user['id']}/verify", "POST", body={"code": "000000"})
+    grant = call(f"/users/{user['id']}/grant", "POST")
 
-cart = call(
-    "/carts",
-    "POST",
-    token=grant["token"],
-    body={
-        "request": "a latte",
-        "placeId": "test_place_carted",
-        "idempotencyKey": str(uuid.uuid4()),
-    },
-)["cart"]
-cart_id = cart["id"]
+    building = call(
+        "/carts",
+        "POST",
+        token=grant["token"],
+        body={
+            "request": "a latte",
+            "placeId": "test_place_carted",
+            "idempotencyKey": str(uuid.uuid4()),
+        },
+    )["cart"]
 
-while cart["status"] == "building":
-    time.sleep(2.5)
-    cart = call(f"/carts/{cart_id}", token=grant["token"])["cart"]
-if cart["status"] != "ready":
-    sys.exit(f"Cart ended {cart['status']}")
-print("Cart ready, totalMinor:", cart["totalMinor"])
+    cart = wait_for_cart(building["id"], grant["token"])
+    if cart["status"] != "ready":
+        sys.exit(f"Cart ended {cart['status']}")
+    print("Cart ready, totalMinor:", cart["totalMinor"])
 
-order = call(
-    f"/carts/{cart_id}/confirm",
-    "POST",
-    token=grant["token"],
-    body={"expectedTotalMinor": cart["totalMinor"], "idempotencyKey": str(uuid.uuid4())},
-)["order"]
+    order = call(
+        f"/carts/{cart['id']}/confirm",
+        "POST",
+        token=grant["token"],
+        body={"expectedTotalMinor": cart["totalMinor"], "idempotencyKey": str(uuid.uuid4())},
+    )["order"]
 
-final = call(f"/orders/{order['id']}")
-while final["state"] not in ("placed", "failed", "unconfirmed"):
-    time.sleep(2.5)
     final = call(f"/orders/{order['id']}")
-print("Order", final["id"], final["state"], "simulated:", final.get("simulated"))
-
-call(f"/users/{user['id']}", "DELETE")
+    while final["state"] not in ("placed", "failed", "unconfirmed"):
+        time.sleep(2.5)
+        final = call(f"/orders/{order['id']}")
+    print("Order", final["id"], final["state"], "simulated:", final.get("simulated"))
+finally:
+    call(f"/users/{user['id']}", "DELETE")

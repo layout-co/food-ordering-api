@@ -23,10 +23,8 @@ Use Layout when an app or agent needs to place a pickup order at a restaurant ch
 
 ```sh
 node --check quickstart/quickstart.mjs
-node --check quickstart/chains.mjs
 node --check mcp-client/client.mjs
-python3 -m py_compile python/quickstart.py python/chains.py
-node quickstart/chains.mjs
+python3 -m py_compile python/quickstart.py
 ```
 
 Remove `__pycache__` afterwards.

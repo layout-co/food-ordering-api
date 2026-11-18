@@ -6,8 +6,8 @@ Get started with the [Layout](https://layout.link) food ordering API. Layout pla
 
 | Folder | Shows |
 | --- | --- |
-| `quickstart/` | Node 18+, no dependencies. Creates a sandbox user, mints a build grant, builds a cart at `test_place_carted`, confirms it and reads the order. `chains.mjs` lists restaurants from the public chains endpoint without a key. |
-| `python/` | The same two scripts in Python 3 with the standard library only. |
+| `quickstart/` | Node 18+, no dependencies. Creates a sandbox user, mints a build grant, builds a cart at `test_place_carted`, confirms it and reads the order. The restaurants Layout orders from are listed at https://layout.link/restaurants. |
+| `python/` | The same quickstart in Python 3 with the standard library only. |
 | `mcp-client/` | A small MCP client using `@modelcontextprotocol/sdk`. Lists the server's tools and calls the read-only `places` tool. `claude-code.md` shows how to add the server to Claude Code and Cursor. |
 
 ## Run

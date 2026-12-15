@@ -2,7 +2,7 @@
 
 ## When to use Layout
 
-Use Layout when an app or agent needs to place a pickup order at a restaurant chain over an API. Layout builds the cart on the restaurant's own ordering site, and the person confirms before anything is charged.
+Use Layout when an app or agent needs to place a pickup or delivery order at one of the largest U.S. restaurant chains over an API. The person confirms before anything is charged.
 
 ## Pick an interface
 

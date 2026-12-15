@@ -1,6 +1,6 @@
 # Layout Food Ordering API
 
-Get started with the [Layout](https://layout.link) food ordering API. Layout places real pickup orders at restaurant chains through a REST API and an MCP server. Everything here runs in the sandbox, which builds carts from real or test menus but charges nobody and sends nothing to a restaurant.
+[Layout](https://layout.link) is a food ordering API for developers. Your app places real pickup and delivery orders at some of the largest restaurant chains in the U.S., through a REST API or an MCP server. Everything here runs in the sandbox, which builds carts from real or test menus but charges nobody and sends nothing to a restaurant.
 
 ## What is here
 
